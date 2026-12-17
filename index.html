@@ -11,52 +11,57 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>StopWatch</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Spectral:wght@500;700;800&display=swap"><link rel="stylesheet" href="styles.css"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Spectral:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
 <div id="app" class="app">
 <main id="pager">
 <!-- HOME -->
 <section class="pane" id="p0">
+ <h1 class="brand">StopWatch</h1>
+ <p class="tag">Anime for any time of day. Pick a show and press play.</p>
  <div class="top">
-  <div id="feat" role="button" tabindex="0" aria-label="Open this week's top show"></div>
+  <div id="feat" role="button" tabindex="0" aria-label="Watch the featured show"></div>
   <div class="side">
    <button class="ib" onclick="go(1)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
-   <button class="ib" onclick="go(3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.300-1a7 7 0 002 1.200l.4 2.700h4l.4-2.700a7 7 0 002-1.200l2.300 1 2-3.400-2-1.500c.1-.4.1-.8.1-1.200z"/></svg>Profile</button>
+   <button class="ib" onclick="go(3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Profile</button>
   </div>
  </div>
- <h2>New &amp; updated</h2>
- <div class="grid3" id="newGrid"></div>
- <div class="recent"><h3>Recently watched</h3><div class="row" id="recentHome"></div></div>
- <p class="hint">Swipe left or right to move between pages</p>
+ <section class="recent box shelf"><h2>New &amp; updated</h2>
+ <div class="grid3" id="newGrid"></div></section>
+ <div class="recent box"><h3>Recently watched</h3><div class="row" id="recentHome"></div></div>
 </section>
 <!-- RESULTS -->
 <section class="pane" id="p1">
+ <label class="lbl" for="q">Find an anime</label>
  <div class="bar">
   <button class="ib" onclick="toc(1)" aria-label="Menu"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></button>
-  <input id="q" type="search" inputmode="search" enterkeyhint="search" aria-label="Search anime" placeholder="Search anime…" oninput="pgN=0;renderRes()">
+  <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search anime…" oninput="pgN=0;renderRes()">
   <button class="ib" onclick="go(3)" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button>
  </div>
  <div class="filter"><h3>Filter</h3>
-  <select id="fg" aria-label="Genre" onchange="fl()"><option value="">Genre: all</option></select>
-  <select id="fl" aria-label="Language" onchange="fl()"><option value="">Language: any</option><option>Sub</option><option>Dub</option></select>
-  <select id="ft" aria-label="Type" onchange="fl()"><option value="">Type: all</option><option value="Show">Shows</option><option value="Movie">Movies</option></select>
-  <select id="fe" aria-label="Episodes" onchange="fl()"><option value="">Episodes: any</option><option value="1-12">1 – 12</option><option value="13-50">13 – 50</option><option value="51-200">51 – 200</option><option value="200-9999">200+</option></select>
+  <label>Genre<select id="fg" onchange="fl()"><option value="">All</option></select></label>
+  <label>Language<select id="fl" onchange="fl()"><option value="">Any</option><option>Sub</option><option>Dub</option></select></label>
+  <label>Type<select id="ft" onchange="fl()"><option value="">All</option><option value="Show">Shows</option><option value="Movie">Movies</option></select></label>
+  <label>Episodes<select id="fe" onchange="fl()"><option value="">Any</option><option value="1-12">1 – 12</option><option value="13-50">13 – 50</option><option value="51-200">51 – 200</option><option value="200-9999">200+</option></select></label>
  </div>
- <div class="pg"><span id="pn"></span><div><button class="ib" onclick="pg(-1)" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" onclick="pg(1)" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+ <div class="pg"><span id="pn"></span><div><button class="ib" onclick="pg(-1)" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="pgs"></span><button class="ib" onclick="pg(1)" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <div class="grid3" id="resGrid"></div>
 </section>
 <!-- WATCH -->
 <section class="pane" id="p2">
- <div class="player" id="player" role="button" tabindex="0" aria-label="Play or pause" onclick="togglePlay()"><div class="bg" id="pbg"></div>
+ <div class="player" id="player" onclick="togglePlay()"><div class="bg" id="pbg"></div>
   <button class="ib gear" onclick="event.stopPropagation();toc(2)" aria-label="Table of contents"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
   <button class="ib pipb" id="bPip" onclick="event.stopPropagation();pip()" aria-label="Picture in picture"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1"/></svg></button>
-  <div class="big" id="pinfo"></div><div class="prog"><i id="bar"></i></div></div>
+  <div class="big" id="pinfo"></div><div class="pvid" id="pvid" onclick="event.stopPropagation()"></div><div class="prog"><i id="bar"></i></div></div>
  <div class="ctrl">
-  <button class="ib" onclick="fs()"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>Full</button>
+  <button class="ib" onclick="ep(-1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Prev</button>
   <button class="ib" id="bPlay" onclick="togglePlay()"></button>
+  <button class="ib" onclick="ep(1)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next</button>
+  <button class="ib" onclick="fs()"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>Full</button>
   <button class="ib off" id="bSkip" onclick="tg('skip')"><svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18 5v14"/></svg>Skip</button>
   <button class="ib" id="bNext" onclick="tg('auto')"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>Play next</button>
-  <button class="ib" onclick="ep(-1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Prev</button>
-  <button class="ib" onclick="ep(1)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next</button>
   <button class="ib" onclick="$('pop').classList.toggle('on')"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Video</button>
  </div>
  <div class="pop" id="pop">
@@ -67,21 +72,50 @@
  <div class="srv" id="subRow"></div><div class="srv" id="dubRow"></div>
  <h1 class="wt" id="wt"></h1>
  <div class="eps" id="eps"></div>
- <div class="recent"><h3>Recently watched</h3><div class="row" id="recent"></div></div>
+ <button class="btn" onclick="addOpen(S.cur)">Add an episode to this show</button>
+ <div class="recent box"><h3>Recently watched</h3><div class="row" id="recent"></div></div>
  <div class="rec" id="rec"></div>
 </section>
 <!-- PROFILE -->
 <section class="pane" id="p3">
- <h2 class="ph">Profile &amp; settings</h2>
- <div class="prof"><div class="av">K</div><div><b>Guest viewer</b><div class="sub">Free plan</div></div></div>
- <button type="button" class="set" data-k="skip" aria-pressed="true" onclick="sw(this)">Auto-skip intros<div class="sw on"></div></button>
- <button type="button" class="set" data-k="auto" aria-pressed="true" onclick="sw(this)">Auto-play next episode<div class="sw on"></div></button>
- <button type="button" class="set" data-k="dub" aria-pressed="false" onclick="sw(this)">Default to dub<div class="sw"></div></button>
- <button type="button" class="set" data-k="notify" aria-pressed="true" onclick="sw(this)">Notify me of new episodes<div class="sw on"></div></button>
- <button type="button" class="set" onclick="go(0)">Back to home<span>›</span></button>
+ <h2 style="margin-top:8px">Profile &amp; settings</h2>
+ <div class="prof"><div class="av" id="av"></div><div><b>Guest viewer</b><div>Free plan</div></div></div>
+ <div class="stats" id="stats"></div>
+ <button class="set" role="switch" data-k="skip" onclick="setT(this)"><span>Auto-skip intros</span><span class="sw"></span></button>
+ <button class="set" role="switch" data-k="auto" onclick="setT(this)"><span>Auto-play next episode</span><span class="sw"></span></button>
+ <button class="set" role="switch" data-k="dub" onclick="setT(this)"><span>Default to dub</span><span class="sw"></span></button>
+ <button class="set" role="switch" data-k="notify" onclick="setT(this)"><span>Notify me of new episodes</span><span class="sw"></span></button>
+ <button class="set" onclick="addOpen()"><span>Add episodes or a new show</span><span>Add</span></button>
+ <button class="set" onclick="resetCustom()"><span>Remove shows and episodes I added</span><span>Remove</span></button>
+ <button class="set" onclick="clearHist()"><span>Clear watch history</span><span>Clear</span></button>
+ <button class="set" onclick="go(0)"><span>Back to home</span><span>›</span></button>
 </section>
 </main>
-<nav id="nav"></nav>
+<div class="mini" id="mini" role="region" aria-label="Mini player">
+ <button class="mback" onclick="go(2)" aria-label="Return to watch page"><span class="mth" id="mTh"></span><span class="mtx"><b id="mT"></b><span id="mE"></span></span></button>
+ <button class="mb" id="mPlay" onclick="togglePlay()" aria-label="Play or pause"></button>
+ <button class="mb" onclick="go(2)" aria-label="Return to watch page"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+ <i class="mbar"><b id="mBar"></b></i>
 </div>
+<nav id="nav" aria-label="Main"></nav>
+</div>
+<div class="sheet" id="add" onclick="addClose()"><form id="addF" novalidate role="dialog" aria-modal="true" aria-labelledby="addT" onclick="event.stopPropagation()" onsubmit="addSubmit(event)">
+ <h2 id="addT">Add episodes</h2>
+ <label class="fld">Show<select id="aS" onchange="aSync()"></select></label>
+ <div id="aNew">
+  <label class="fld">New show title<input id="aT" type="text" autocomplete="off" maxlength="80"></label>
+  <label class="fld">Genre<select id="aG"></select></label>
+  <label class="fld">Type<select id="aY" onchange="aSync()"><option value="Show">Show</option><option value="Movie">Movie</option></select></label>
+  <label class="fld">Cover image link (optional)<input id="aI" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+ </div>
+ <label class="fld" id="aCw">Episodes to add<input id="aC" type="number" inputmode="numeric" min="1" max="200" value="1"></label>
+ <label class="fld">Episode title (optional)<input id="aET" type="text" maxlength="80" autocomplete="off"></label>
+ <label class="fld">Video link (optional)<input id="aV" type="url" inputmode="url" placeholder="https://…/episode.mp4" autocomplete="off"></label>
+ <label class="fld">Video files from this device (optional)<input id="aF" type="file" accept="video/mp4,video/*" multiple></label>
+ <p class="hint">Choose one or more video files and each becomes an episode, named after the file. Files stay on this device. The title and a video link go on the first episode you add.</p>
+ <p class="err" id="aErr" role="alert"></p>
+ <div class="btns"><button type="button" class="btn alt" onclick="addClose()">Cancel</button><button type="submit" class="btn">Add</button></div>
+</form></div>
 <div id="toc" onclick="toc(0)"><div onclick="event.stopPropagation()"><b>StopWatch</b></div></div>
-<script src="app.js"></script></body></html>
+<script src="script.js"></script>
+</body></html>
